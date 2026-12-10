@@ -1,0 +1,5 @@
+{
+  "buildCommand": "npm run build --prefix frontend",
+  "outputDirectory": "dist",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
