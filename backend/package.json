@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch src/server.js",
+    "build": "npm install --prefix .. && npm install --prefix ../frontend && npm run build --prefix ../frontend",
     "start": "node src/server.js",
     "test": "node --test"
   },
