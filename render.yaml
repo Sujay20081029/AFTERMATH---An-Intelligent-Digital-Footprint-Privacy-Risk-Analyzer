@@ -1,8 +1,9 @@
 services:
   - type: web
-    name: aftermath
+    name: aftermath-backend
     runtime: node
-    rootDir: .
+    rootDir: backend
     plan: free
-    buildCommand: npm install && npm run build
+    buildCommand: npm install
     startCommand: npm start
+    healthCheckPath: /api/health
