@@ -1,5 +1,7 @@
 import express from "express";
 import cors from "cors";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import authRoutes from "./routes/auth.js";
 import taskRoutes from "./routes/tasks.js";
 import userRoutes from "./routes/users.js";
@@ -15,6 +17,12 @@ export function createApp() {
   app.use("/api/tasks", taskRoutes);
   app.use("/api/users", userRoutes);
   app.use("/api/ai", aiRoutes);
+
+  const backendDirectory = path.dirname(fileURLToPath(import.meta.url));
+  const frontendDirectory = path.resolve(backendDirectory, "../../frontend/dist");
+  app.use(express.static(frontendDirectory));
+  app.get("/{*path}", (req, res) => res.sendFile(path.join(frontendDirectory, "index.html")));
+
   app.use(errorHandler);
   return app;
 }
